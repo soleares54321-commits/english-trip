@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>English Trip: Dialogues</title>
+<script src="https://www.youtube.com/game_api/v1"></script>
+<style>
+:root{--bg:#f6efe5;--ink:#1f2328;--mut:#5a606a;--teal:#0e7c7b;--tealE:#0a5b5a;--gold:#f2b632;--goldE:#c98f12;--edge:#ddd4c6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+.scr.on{display:flex}
+.col{width:100%;max-width:520px}
+.btn{background:var(--teal);color:#fff;font-weight:800;font-size:19px;border-radius:18px;border-bottom:5px solid var(--tealE);padding:12px 18px;flex:none}
+.btn.w{background:#fff;color:var(--ink);border-bottom-color:var(--edge)}
+.btn.g{background:var(--gold);color:#3a2a00;border-bottom-color:var(--goldE)}
+.btn:active{transform:translateY(3px);border-bottom-width:2px}
+.pill{background:#fff;border-radius:14px;border-bottom:4px solid var(--edge);padding:6px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex:none}
+h1,h2,p{margin:0;text-align:center}
+.scroll{overflow-y:auto;flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:12px}
+/* title */
+#title{justify-content:center;gap:14px;overflow-y:auto}
+#title img{width:min(52vw,34vh);border-radius:28px}
+#title h1{font-size:clamp(28px,8vw,40px);line-height:1.1}
+#title p{color:var(--mut);max-width:440px;font-size:17px}
+/* map */
+.chap{display:flex;gap:12px;align-items:center;margin-top:6px}
+.chap img{width:62px;height:62px;border-radius:16px}.chap b{font-size:21px;display:block}.chap small{color:var(--mut)}
+.stop{background:#fff;border-radius:20px;border-bottom:5px solid var(--edge);padding:10px 12px;display:flex;gap:12px;align-items:center}
+.stop .nm{flex:1;min-width:0;font-weight:800}.stop .nm small{display:block;font-weight:600;color:var(--mut);font-size:13px}
+.lv{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;border-bottom:4px solid var(--tealE);font-weight:800;position:relative;flex:none;padding:0}
+.lv.done{background:var(--gold);color:#3a2a00;border-bottom-color:var(--goldE)}
+.lv:disabled{background:#e2dccf;color:#a39c8f;border-bottom-color:#d0c8b8;cursor:default}
+.lv i{position:absolute;left:-4px;right:-4px;bottom:-15px;font-style:normal;font-size:11px;color:var(--goldE);letter-spacing:-1px}
+.lvs{display:flex;gap:7px;padding-bottom:8px}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stamp{border:3px dashed #b9ae9b;border-radius:20px;padding:12px;text-align:center;color:#a39c8f;font-weight:800}
+.stamp.got{border:4px double var(--teal);color:var(--teal);transform:rotate(-3deg);background:#fff}
+.stamp span{display:block;font-size:30px}
+/* play */
+#play{gap:7px}
+#stage{display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;width:100%;max-width:520px}
+#picbox{flex:1;min-height:90px;display:flex;align-items:center;justify-content:center;container-type:size}
+#pic{width:min(100cqw,100cqh);height:min(100cqw,100cqh);border-radius:18px;background:#e2dccf center/cover;position:relative}
+#panel{display:flex;flex-direction:column;gap:7px;flex:none}
+#bub{background:#fff;border-radius:18px;border-bottom:5px solid var(--edge);padding:8px 12px;text-align:center;min-height:74px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#who{font-size:12px;font-weight:800;color:var(--teal);text-transform:uppercase}
+#line{font-weight:800;font-size:clamp(17px,4.8vw,22px);line-height:1.18}
+#sub{color:var(--mut);font-size:15px;line-height:1.2}
+#opts{display:flex;flex-direction:column;gap:6px}
+.opt{background:#fff;border-radius:15px;border-bottom:4px solid var(--edge);padding:8px 12px;font-weight:700;font-size:clamp(15px,4vw,17px);line-height:1.15;text-align:left;min-height:44px}
+.opt.ok{background:#3ddc84;border-bottom-color:#1fa35c;color:#08331b}.opt.bad{background:#e05a5a;border-bottom-color:#a83a3a;color:#fff}
+#built,#bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:46px}
+#built{border-bottom:3px dashed #b9ae9b;padding-bottom:6px}
+.chip{background:#fff;border-radius:12px;border-bottom:4px solid var(--edge);padding:8px 11px;font-weight:800}
+.chip.used{visibility:hidden}.chip.bad{background:#e05a5a;color:#fff}
+#acts{display:flex;gap:8px}#acts button{flex:1;font-size:16px;padding:10px}
+#acts [hidden]{display:none}#acts button:disabled{opacity:.4}
+#prog{height:8px;border-radius:5px;background:#e2dccf;overflow:hidden;flex:none;width:100%;max-width:520px}#prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+#float{position:fixed;left:50%;top:34%;transform:translateX(-50%);font-weight:900;font-size:30px;color:var(--gold);text-shadow:0 2px 0 #3a2a00,0 0 8px #0008;opacity:0;pointer-events:none;z-index:5;white-space:nowrap}
+#float.go{animation:up 1s ease-out}@keyframes up{0%{opacity:0;margin-top:20px}20%{opacity:1}100%{opacity:0;margin-top:-50px}}
+#iPic{width:min(70vw,34vh);border-radius:20px;aspect-ratio:1/1;object-fit:cover;flex:none}
+#intro p,#help p{color:var(--mut);max-width:440px}
+.step{background:#fff;border-radius:16px;border-bottom:4px solid var(--edge);padding:10px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center;line-height:1.25}.step span{font-size:26px;flex:none}
+/* result */
+#res{justify-content:center;gap:14px}#stars{font-size:54px;letter-spacing:6px;color:var(--gold)}
+/* вертикально: картинка одного размера всегда, под ней прокручивается только панель */
+@media (max-aspect-ratio:999/1000){
+ #picbox{flex:none;height:min(calc(100vw - 24px),37vh,496px);height:min(calc(100vw - 24px),37dvh,496px)}
+ #panel{flex:1;min-height:0;overflow-y:auto}
+ #bub{height:100px;flex:none;overflow-y:auto;justify-content:safe center}
+}
+/* wide screens */
+@media (min-aspect-ratio:1/1){
+ #stage{flex-direction:row;max-width:1100px;gap:14px}
+ #panel{flex:1;justify-content:center;overflow-y:auto;min-width:0}
+ #picbox{flex:1}
+ #play .col,#prog{max-width:1100px}
+ #title img{width:min(26vw,30vh)}
+}
+@media (max-height:480px){.scr{padding-top:5px;gap:5px}#bub{min-height:0;padding:4px 10px}#line{font-size:16px}#sub{font-size:13px}.opt{min-height:0;padding:4px 10px;font-size:14px;border-bottom-width:3px}#acts button{padding:5px}#panel{gap:5px;justify-content:flex-start}#title{justify-content:flex-start}#title img{display:none}}
+</style></head><body>
+<div class="scr" id="title"><img id="ti" alt=""><h1 id="tH"></h1><p id="tP"></p><button class="btn g" id="go"></button><button class="btn w" id="how"></button><button class="btn w" id="pass"></button></div>
+
+<div class="scr" id="help"><div class="bar col"><button class="pill" id="hBack"></button></div><div class="scroll"><h2 id="hH"></h2><div class="col" id="hList"></div><button class="btn g" id="hGo"></button></div></div>
+
+<div class="scr" id="intro"><div class="bar col"><button class="pill" id="iBack"></button></div><div class="scroll"><img id="iPic" alt=""><h2 id="iH"></h2><p id="iP"></p><button class="btn w col" id="iView"></button><button class="btn g col" id="iPlay"></button></div></div>
+
+<div class="scr" id="map"><div class="bar col"><button class="pill" id="mBack"></button><span class="pill" id="mMiles"></span><button class="pill" id="mPass"></button></div><div class="scroll" id="list"></div></div>
+
+<div class="scr" id="passport"><div class="bar col"><button class="pill" id="pBack"></button><span class="pill" id="pMiles"></span></div><div class="scroll"><h2 id="pH"></h2><p id="pRank"></p><div class="stamps col" id="stamps"></div></div></div>
+
+<div class="scr" id="play"><div class="bar col"><button class="pill" id="quit">✕</button><span class="pill" id="hearts"></span><span class="pill" id="miles"></span></div><div id="prog"><i></i></div>
+<div id="stage"><div id="picbox"><div id="pic"></div></div><div id="panel">
+<div id="bub"><div id="who"></div><div id="line"></div><div id="sub"></div></div>
+<div id="opts"></div>
+<div id="acts"><button class="btn w" id="prev">‹</button><button class="btn g" id="rep">🔊</button><button class="btn g" id="slow">🐢</button><button class="btn w" id="hint"></button><button class="btn w" id="auto"></button><button class="btn" id="next"></button></div>
+</div></div><div id="float"></div></div>
+
+<div class="scr" id="res"><div id="stars"></div><h2 id="rH"></h2><p id="rP"></p><button class="btn" id="rNext"></button><button class="btn w" id="rAgain"></button><button class="btn w" id="rMap"></button></div>
+
+<script src="game-data.js"></script>
+<script src="game.js"></script>
+</body></html>
