@@ -80,7 +80,7 @@ h1,h2,p{margin:0;text-align:center}
 }
 @media (max-height:480px){.scr{padding-top:5px;gap:5px}#bub{min-height:0;padding:4px 10px}#line{font-size:16px}#sub{font-size:13px}.opt{min-height:0;padding:4px 10px;font-size:14px;border-bottom-width:3px}#acts button{padding:5px}#panel{gap:5px;justify-content:flex-start}#title{justify-content:flex-start}#title img{display:none}}
 </style></head><body>
-<div class="scr" id="title"><img id="ti" alt=""><h1 id="tH"></h1><p id="tP"></p><button class="btn g" id="go"></button><button class="btn w" id="how"></button><button class="btn w" id="pass"></button></div>
+<div class="scr" id="title"><img id="ti" alt=""><h1 id="tH"></h1><p id="tP"></p><button class="btn g" id="go"></button><button class="btn" id="wordsBtn"></button><button class="btn w" id="how"></button><button class="btn w" id="pass"></button></div>
 
 <div class="scr" id="help"><div class="bar col"><button class="pill" id="hBack"></button></div><div class="scroll"><h2 id="hH"></h2><div class="col" id="hList"></div><button class="btn g" id="hGo"></button></div></div>
 
@@ -99,6 +99,40 @@ h1,h2,p{margin:0;text-align:center}
 
 <div class="scr" id="res"><div id="stars"></div><h2 id="rH"></h2><p id="rP"></p><button class="btn" id="rNext"></button><button class="btn w" id="rAgain"></button><button class="btn w" id="rMap"></button></div>
 
+<style>
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:16px;border-bottom:5px solid var(--edge);padding:8px;font-weight:800;text-align:center;min-width:0}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:11px;display:block;pointer-events:none}
+.card small{display:block;color:var(--mut);font-weight:600}
+.card.ok{background:#3ddc84;border-bottom-color:#1fa35c}.card.bad{background:#e05a5a;border-bottom-color:#a83a3a;color:#fff}
+.card.sel{background:#6aaef5;border-bottom-color:#3f7fc4}.card.gone{visibility:hidden}
+.theme{display:flex;gap:12px;align-items:center;text-align:left;font-size:20px;padding:14px;flex:none}.theme span{font-size:34px}.theme small{font-size:14px}
+#wq{justify-content:safe center}
+#wqBody{flex:1;min-height:0;width:100%;max-width:520px;display:flex;flex-direction:column;justify-content:safe center;gap:10px;overflow-y:auto}
+#wqPrompt{width:min(100%,34vh);aspect-ratio:1/1;object-fit:cover;border-radius:18px;align-self:center;flex:none}
+#wqBody .wgrid .card img{max-height:26vh;object-fit:contain}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pairs>div{display:flex;flex-direction:column;gap:8px}
+.pairs .card{height:min(13vh,96px);display:flex;align-items:center;justify-content:center;padding:4px}
+.pairs .card img{width:auto;height:100%}
+.card{position:relative;transition:transform .12s}.card:active{transform:scale(.94)}
+.card .snd{position:absolute;right:12px;top:12px;font-style:normal;background:#fffd;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.card.play{animation:tapc .6s ease;outline:4px solid var(--teal)}.card.play .snd{background:var(--gold)}
+@keyframes tapc{0%{transform:scale(1)}30%{transform:scale(.92)}65%{transform:scale(1.04)}100%{transform:scale(1)}}
+#wlGrid{padding:5px}.tcard{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;flex:none}.tcard span{font-size:20px;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.tcard.done span{background:var(--gold);color:#3a2a00}.tcard small{display:block;color:var(--mut);font-weight:600}
+#toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);width:min(86vw,360px);background:#1f2328ee;color:#fff;font-weight:800;text-align:center;border-radius:18px;padding:18px;z-index:6;opacity:0;pointer-events:none;transition:opacity .3s}#toast.on{opacity:1}
+#wrMiles{background:var(--gold);color:#3a2a00;border-bottom:5px solid var(--goldE);border-radius:20px;padding:14px 22px;text-align:center;font-weight:900;font-size:21px;align-self:center;max-width:420px;animation:milesIn .7s ease}#wrMiles small{display:block;font-size:14px;font-weight:700;margin-top:3px}
+@keyframes milesIn{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
+.stamp small{display:block;font-size:13px}.stamp:not(.got) span{filter:grayscale(1);opacity:.4}
+</style>
+<div class="scr" id="wthemes"><div class="bar col"><button class="pill" id="wtBack"></button><span class="pill" id="wtCount"></span></div><div class="scroll" id="wtList"></div></div>
+<div class="scr" id="wsets"><div class="bar col"><button class="pill" id="wsBack"></button><span class="pill" id="wsName"></span></div><div class="scroll" id="wsList"></div></div>
+<div class="scr" id="wlist"><div class="bar col"><button class="pill" id="wlBack"></button><span class="pill" id="wlName"></span><button class="btn g" id="wlTest" style="font-size:16px;padding:8px 16px"></button></div><p id="wlTip" style="font-weight:800;color:var(--teal);font-size:15px"></p><div class="scroll"><div class="wgrid col" id="wlGrid"></div></div></div>
+<div id="toast"></div>
+<div class="scr" id="wtests"><div class="bar col"><button class="pill" id="wsTBack"></button><span class="pill" id="wsTName"></span></div><h2 id="wsTH"></h2><p id="wsTP"></p><div class="scroll" id="wlTests"></div><button class="btn g col" id="wsTGo"></button></div>
+<div class="scr" id="wq"><div class="bar col"><button class="pill" id="wqQuit">✕</button><span class="pill" id="wqCount"></span><span class="pill" id="wqErr"></span></div><h2 id="wqH"></h2><div id="wqBody"></div><button class="btn g" id="wqRep">🔊</button></div>
+<div class="scr" id="wres" style="justify-content:center;gap:14px"><h2 id="wrH"></h2><div id="wrMiles"></div><p id="wrP"></p><button class="btn g" id="wrNext"></button><button class="btn w" id="wrAgain"></button><button class="btn w" id="wrSet"></button></div>
+<script src="words-data.js"></script>
 <script src="game-data.js"></script>
 <script src="game.js"></script>
+<script src="words.js"></script>
 </body></html>
